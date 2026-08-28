@@ -1,4 +1,4 @@
-# 🏎️ معرض الفخامة | Luxury Showroom - معرض سيارات
+# 🏎️ نظام إدارة معرض السيارات الاحترافي (Car Showroom Management System)
 
 <p align="center">
   <img src="assets/images/preview.png" alt="Auto Car Banner" width="100%" style="border-radius: 10px;">
