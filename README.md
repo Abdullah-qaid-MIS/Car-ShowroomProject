@@ -1,4 +1,7 @@
-# 🏎️ نظام إدارة معرض السيارات الاحترافي (Car Showroom Management System)
+<h1 align="center">
+  🏎️ نظام إدارة معرض السيارات<br>
+  (Car Showroom Management System)
+</h1>
 
 <p align="center">
   <img src="assets/images/preview.png" alt="Auto Car Banner" width="100%" style="border-radius: 10px;">
