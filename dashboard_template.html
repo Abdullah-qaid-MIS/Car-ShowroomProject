@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قالب النظام الرسمي - لوحة التحكم الإدارية</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <!-- Tajawal Google Font -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    
+    <style>
+        /* CSS Variables for Clean Color Palettes (Supports Dark & Light themes) */
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-glow: rgba(79, 70, 229, 0.15);
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --bg-sidebar: #0b0f19;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.15);
+            --warning: #f59e0b;
+            --warning-glow: rgba(245, 158, 11, 0.15);
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Light Mode Variables Override */
+        body.light-theme {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-sidebar: #ffffff;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary-glow: rgba(79, 70, 229, 0.08);
+            --success-glow: rgba(16, 185, 129, 0.08);
+            --warning-glow: rgba(245, 158, 11, 0.08);
+            --danger-glow: rgba(239, 68, 68, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        /* ==================== 1. SIDEBAR SYSTEM ==================== */
+        .sidebar {
+            width: 270px;
+            background-color: var(--bg-sidebar);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .sidebar-brand {
+            padding: 24px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: 0 8px 16px var(--primary-glow);
+        }
+
+        .brand-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .sidebar-menu {
+            padding: 25px 15px;
+            list-style: none;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .menu-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin: 20px 15px 10px 0;
+            font-weight: 700;
+        }
+
+        .menu-item {
+            margin-bottom: 6px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 18px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .menu-link i {
+            font-size: 1.15rem;
+            transition: var(--transition);
+        }
+
+        .menu-link:hover {
+            color: var(--primary);
+            background-color: var(--primary-glow);
+        }
+
+        .menu-item.active .menu-link {
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .menu-item.active .menu-link i {
+            color: white;
+        }
+
+        /* Sidebar Footer / User Profile */
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+            background-color: var(--primary-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .user-info {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .user-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-role {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== 2. MAIN LAYOUT SYSTEM ==================== */
+        .main-content {
+            margin-right: 270px;
+            width: calc(100% - 270px);
+            padding: 30px 40px;
+            transition: var(--transition);
+        }
+
+        /* Header System */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .header-search {
+            position: relative;
+            width: 320px;
+        }
+
+        .header-search input {
+            width: 100%;
+            padding: 12px 18px 12px 45px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .header-search input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        .header-search i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--danger);
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            border: 2px solid var(--bg-card);
+        }
+
+        /* ==================== 3. KPI CARDS GRID ==================== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .kpi-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .kpi-title {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .kpi-growth {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .growth-up {
+            background-color: var(--success-glow);
+            color: var(--success);
+        }
+
+        .growth-down {
+            background-color: var(--danger-glow);
+            color: var(--danger);
+        }
+
+        .kpi-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .icon-blue { background-color: var(--primary-glow); color: var(--primary); }
+        .icon-green { background-color: var(--success-glow); color: var(--success); }
+        .icon-yellow { background-color: var(--warning-glow); color: var(--warning); }
+        .icon-red { background-color: var(--danger-glow); color: var(--danger); }
+
+        /* ==================== 4. MAIN DATA CONTENT GRID ==================== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.1fr;
+            gap: 30px;
+        }
+
+        .card-wrapper {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* Premium Data Table styling */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        .custom-table th {
+            padding: 16px 20px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-color);
+            text-transform: uppercase;
+        }
+
+        .custom-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .custom-table tbody tr {
+            transition: var(--transition);
+        }
+
+        .custom-table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .badge-success { background-color: var(--success-glow); color: var(--success); }
+        .badge-warning { background-color: var(--warning-glow); color: var(--warning); }
+        .badge-danger { background-color: var(--danger-glow); color: var(--danger); }
+
+        /* Action Buttons */
+        .btn-action-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-right: 5px;
+        }
+
+        .btn-action-icon:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background-color: var(--primary-glow);
+        }
+
+        /* ==================== 5. FORM CONTROLS SYSTEM ==================== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px var(--primary-glow);
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px var(--primary-glow);
+            filter: brightness(1.05);
+        }
+
+        /* ==================== 6. RESPONSIVE DESIGN ==================== */
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(270px);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-right: 0;
+                width: 100%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. SIDEBAR SYSTEM -->
+    <aside class="sidebar" id="app-sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+            <div>
+                <span class="brand-name">معرض الفخامة</span>
+                <span class="brand-subtitle">نظام الإدارة الذكي</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-title">الرئيسية</li>
+            <li class="menu-item active">
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>لوحة القيادة</span>
+                </a>
+            </li>
+
+            <li class="menu-title">العمليات والمخزون</li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-car"></i>
+                    <span>إدارة السيارات</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>عقود المبيعات</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>العملاء</span>
+                </a>
+            </li>
+
+            <li class="menu-title">الإعدادات والتقارير</li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>التقارير المالية</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>إعدادات النظام</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">AD</div>
+                <div class="user-info">
+                    <div class="user-name">عبد الرحمن</div>
+                    <div class="user-role">مدير النظام</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 2. MAIN LAYOUT SYSTEM -->
+    <main class="main-content">
+        <!-- Top Header Navigation -->
+        <header class="main-header">
+            <div class="header-search">
+                <input type="text" placeholder="البحث في النظام...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="header-actions">
+                <!-- Theme Toggle Action -->
+                <button class="action-btn" id="theme-toggle" title="تغيير المظهر">
+                    <i class="fa-solid fa-moon" id="theme-icon"></i>
+                </button>
+
+                <!-- Notifications Dropdown trigger -->
+                <button class="action-btn" title="الإشعارات">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge-dot"></span>
+                </button>
+
+                <!-- Logout Trigger -->
+                <button class="action-btn" title="خروج" style="color: var(--danger);">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Page Intro Header -->
+        <div style="margin-bottom: 30px;">
+            <h1 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 5px;">مرحباً بك مجدداً، عبد الرحمن</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">هنا نظرة عامة شاملة على أداء معرض السيارات الخاص بك اليوم.</p>
+        </div>
+
+        <!-- 3. KPI CARDS GRID -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div>
+                    <span class="kpi-title">مبيعات الشهر الحالي</span>
+                    <div class="kpi-value">124,500 $</div>
+                    <span class="kpi-growth growth-up">
+                        <i class="fa-solid fa-arrow-trend-up"></i> +12% مقارنة بالشهر السابق
+                    </span>
+                </div>
+                <div class="kpi-icon icon-blue">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div>
+                    <span class="kpi-title">السيارات المتاحة</span>
+                    <div class="kpi-value">48 سيارة</div>
+                    <span class="kpi-growth growth-up">
+                        <i class="fa-solid fa-arrow-trend-up"></i> +4 جديدة هذا الأسبوع
+                    </span>
+                </div>
+                <div class="kpi-icon icon-green">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div>
+                    <span class="kpi-title">عقود الحجز المعلقة</span>
+                    <div class="kpi-value">6 عقود</div>
+                    <span class="kpi-growth growth-down">
+                        <i class="fa-solid fa-arrow-trend-down"></i> -2% انخفاض عن أمس
+                    </span>
+                </div>
+                <div class="kpi-icon icon-yellow">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CONTENT DATA GRID -->
+        <div class="content-grid">
+            <!-- Table card -->
+            <div class="card-wrapper">
+                <div class="card-header">
+                    <h2 class="card-title">مخزون السيارات المضافة حديثاً</h2>
+                    <button class="action-btn" title="تحديث البيانات">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>صورة السيارة</th>
+                                <th>اسم السيارة وموديلها</th>
+                                <th>سعر البيع</th>
+                                <th>حالة المعرض</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="width: 60px; height: 38px; border-radius: 8px; background-color: var(--primary-glow); display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-car" style="color: var(--primary);"></i>
+                                    </div>
+                                </td>
+                                <td>
+                                    <strong style="display:block;">تويوتا لاندكروزر 2026</strong>
+                                    <span style="color:var(--text-muted); font-size: 0.78rem;">رقم الهيكل: YER782635</span>
+                                </td>
+                                <td><strong>95,000 $</strong></td>
+                                <td>
+                                    <span class="status-badge badge-success">
+                                        <span style="width:6px; height:6px; border-radius:50%; background-color:var(--success)"></span>متاح
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="btn-action-icon" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="btn-action-icon" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="width: 60px; height: 38px; border-radius: 8px; background-color: var(--primary-glow); display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-car" style="color: var(--primary);"></i>
+                                    </div>
+                                </td>
+                                <td>
+                                    <strong style="display:block;">مرسيدس بنز G-Class</strong>
+                                    <span style="color:var(--text-muted); font-size: 0.78rem;">رقم الهيكل: MBG883719</span>
+                                </td>
+                                <td><strong>150,000 $</strong></td>
+                                <td>
+                                    <span class="status-badge badge-warning">
+                                        <span style="width:6px; height:6px; border-radius:50%; background-color:var(--warning)"></span>محجوزة
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="btn-action-icon" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="btn-action-icon" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="width: 60px; height: 38px; border-radius: 8px; background-color: var(--primary-glow); display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-car" style="color: var(--primary);"></i>
+                                    </div>
+                                </td>
+                                <td>
+                                    <strong style="display:block;">رينج روفر سبورت 2025</strong>
+                                    <span style="color:var(--text-muted); font-size: 0.78rem;">رقم الهيكل: RR8826510</span>
+                                </td>
+                                <td><strong>110,000 $</strong></td>
+                                <td>
+                                    <span class="status-badge badge-success">
+                                        <span style="width:6px; height:6px; border-radius:50%; background-color:var(--success)"></span>متاح
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="btn-action-icon" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="btn-action-icon" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Form card -->
+            <div class="card-wrapper">
+                <div class="card-header">
+                    <h2 class="card-title">إضافة سيارة جديدة للمخزون</h2>
+                </div>
+
+                <form onsubmit="event.preventDefault(); alert('تمت المحاكاة بنجاح!');">
+                    <div class="form-group">
+                        <label class="form-label">اسم وموديل السيارة</label>
+                        <input type="text" class="form-input" placeholder="مثال: لكزس LX 600" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">سعر البيع المقترح ($)</label>
+                        <input type="number" class="form-input" placeholder="مثال: 120000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">رقم شاسيه السيارة (VIN)</label>
+                        <input type="text" class="form-input" placeholder="ادخل رقم الهيكل المكون من 17 رمز" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fa-solid fa-circle-plus" style="margin-left: 8px;"></i>
+                        <span>إضافة السيارة للمخزن</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Theme Switch Script logic -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        // Check local storage for theme setting
+        if (localStorage.getItem('system-theme') === 'light') {
+            document.body.classList.add('light-theme');
+            themeIcon.className = 'fa-solid fa-sun';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            
+            if (isLight) {
+                localStorage.setItem('system-theme', 'light');
+                themeIcon.className = 'fa-solid fa-sun';
+            } else {
+                localStorage.setItem('system-theme', 'dark');
+                themeIcon.className = 'fa-solid fa-moon';
+            }
+        });
+    </script>
+</body>
+
+</html>

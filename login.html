@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <!-- Local Google Fonts -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <!-- Local FontAwesome -->
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #38bdf8;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            zoom: 0.90;
+        }
+
+        /* Animated Mesh Background */
+        .bg-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), 
+                        url('assets/images/land_cruiser.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-top-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: -35px -35px 25px -35px;
+            padding: 30px 20px 25px;
+            border-radius: 28px 28px 0 0;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+        }
+
+        .logo-box {
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .login-header h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .floating-label {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 6px;
+            border-radius: 4px;
+            background: transparent;
+            transform-origin: right center;
+        }
+
+        .form-group input:focus ~ .floating-label,
+        .form-group input:not(:placeholder-shown) ~ .floating-label {
+            top: 0;
+            transform: translateY(-50%) scale(0.85);
+            color: var(--primary);
+            background: #22293b; /* Perfectly matches the glass container */
+            right: 40px;
+        }
+
+        body.light-mode .form-group input:focus ~ .floating-label,
+        body.light-mode .form-group input:not(:placeholder-shown) ~ .floating-label {
+            background: #f1f5f9; /* Match light mode container */
+        }
+
+        .input-wrapper .emoji-icon {
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            bottom: 6px;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            pointer-events: none;
+            background: var(--glass-border);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 50px 16px 18px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-group input:focus + i {
+            color: var(--primary);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .forgot-pass {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .forgot-pass:hover {
+            color: var(--secondary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+            text-align: center;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .support-section {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .support-title {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .support-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .support-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .support-link:hover {
+            color: white;
+        }
+
+        .support-link i {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+                border-radius: 24px;
+            }
+            .logo-box {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+        }
+        /* Light Mode Overrides */
+        body.light-mode {
+            --text-main: #111827;
+            --text-muted: #475569;
+            --glass: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            background: #f8fafc;
+        }
+        body.light-mode .bg-wrapper {
+            background: url('assets/images/land_cruiser.png') no-repeat center center;
+            background-size: cover;
+        }
+        body.light-mode .login-container {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+        body.light-mode .form-group input {
+            background: rgba(0, 0, 0, 0.05);
+            color: #111827;
+        }
+        body.light-mode .form-group input:focus {
+            background: #ffffff;
+        }
+        body.light-mode .support-link:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // Apply theme immediately to prevent flashing
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+    </script>
+    <div class="bg-wrapper">
+    </div>
+
+    <div class="login-container">
+        <div class="login-top-section">
+            <div class="logo-box">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+            <div class="login-header">
+                <h1> معرض السيارات</h1>
+            </div>
+        </div>
+
+        <div id="login-error" class="error-message"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <div class="input-wrapper">
+                    <input type="text" id="username" value="abood" placeholder=" " required>
+                    <label class="floating-label">أدخل اسم المستخدم</label>
+                    <span class="emoji-icon">👤</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-wrapper">
+                    <input type="password" id="password" placeholder=" " required>
+                    <label class="floating-label">أدخل كلمة المرور</label>
+                    <span class="emoji-icon">🔑</span>
+                </div>
+            </div>
+
+
+            <button type="submit" class="login-btn">
+                <span>دخول للنظام</span>
+            </button>
+        </form>
+
+        <div class="support-section">
+            <div class="support-title">الدعم الفني</div>
+            <div class="support-links" style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+                <span dir="ltr" style="color: var(--text-main); font-size: 1.1rem; font-weight: 500; letter-spacing: 1px;">773 773 172</span>
+                <a href="tel:773773172" class="support-link" title="اتصال">
+                    <i class="fa-solid fa-phone" style="font-size: 1.2rem; color: var(--primary);"></i>
+                </a>
+                <a href="https://wa.me/967773773172" class="support-link" target="_blank" title="واتساب">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem; color: #25d366;"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Login Submission
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('.login-btn');
+            const originalContent = btn.innerHTML;
+            
+            // Show loading state
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جاري التحقق...';
+            btn.disabled = true;
+
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const errorDiv = document.getElementById('login-error');
+
+            errorDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('api/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: user, password: pass })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    localStorage.setItem('currentUser', JSON.stringify(result.user));
+                    window.location.href = 'index.html';
+                } else {
+                    errorDiv.innerText = result.message || 'اسم المستخدم أو كلمة المرور غير صحيحة';
+                    errorDiv.style.display = 'block';
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                console.error(err);
+                errorDiv.innerText = 'حدث خطأ في الاتصال بالخادم';
+                errorDiv.style.display = 'block';
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>
